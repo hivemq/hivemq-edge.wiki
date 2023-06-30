@@ -12,7 +12,7 @@
 
 = Introduction
 
-HiveMQ Edge is a {mqtt-org-url}[MQTT broker^], {mqtt-sn}[MQTT-SN gateway^] and modular protocol-conversion runtime optimised for Edge compute. HiveMQ Edge revolutionizes how enterprises consolidate and demoncratize data in the emerging age of Industry 4.0, Machine-to-Machine communication (M2M) and the Internet of Things. +
+HiveMQ Edge is an {mqtt-org-url}[MQTT broker^], {mqtt-sn}[MQTT-SN gateway^] and modular protocol-conversion runtime optimised for Edge compute. HiveMQ Edge revolutionizes how enterprises consolidate and demoncratize data in the emerging age of Industry 4.0, Machine-to-Machine communication (M2M) and the Internet of Things. +
 HiveMQ Edge implements the {mqtt-wiki}[MQTT protocol^], the de-facto M2M messaging standard,
 and through its 100% compliance to the specification, it is leading when it comes to professional
 adoption of all possibilities of the Internet of Things for companies. +
