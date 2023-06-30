@@ -1,6 +1,6 @@
 = System Requirements
 
-HiveMQ Edge is an *MQTT broker*, *MQTT-SN gateway*  and *Edge protocol converter* and is designed to run on constrained / embedded hardware.
+HiveMQ Edge is an *MQTT broker*, *MQTT-SN gateway*  and modular *industrial protocol converter* and is designed to run on constrained / embedded hardware.
 
 [#os]
 == Operating Systems
