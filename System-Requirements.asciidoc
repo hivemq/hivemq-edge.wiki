@@ -5,14 +5,7 @@ HiveMQ Edge is an *MQTT broker*, *MQTT-SN gateway*  and modular *industrial prot
 [#os]
 == Operating Systems
 
-* *Production*: <<linux,Linux>> is the only supported operating system for production environments. CentOS7 or other RHEL-based distributions are recommended.
-* *Development*: Windows, Mac OS X or Linux.
-
-[#minimum]
-== Minimum Hardware Requirements
-
-* At least 1GB of RAM
-* 2 or more CPUs
+* Linux, Windows, Mac OS X or Linux.
 
 [#env]
 == Environment
@@ -22,8 +15,7 @@ HiveMQ Edge is an *MQTT broker*, *MQTT-SN gateway*  and modular *industrial prot
 
 .System resources
 TIP: HiveMQ Edge scales with your system resources. If you scale up to more CPUs and RAM,
-HiveMQ delivers higher throughput and lower latencies. The performance of persistence features is bound to IO
-of the underlying system.
+HiveMQ delivers higher throughput and lower latencies.
 
 [#linux]
 == Linux Configuration Optimizations
@@ -35,10 +27,10 @@ The following chapters describe how to optimize your linux configuration.
 In case HiveMQ Edge is running on a Linux OS, please make sure that the maximum amount of files that the HiveMQ process may open is sufficient. An easy was to do this is to add the following lines to the `/etc/security/limits.conf` file:
 
 ----
-hivemq  hard    nofile  1000000
-hivemq  soft    nofile  1000000
-root    hard    nofile  1000000
-root    soft    nofile  1000000
+hivemq  hard    nofile  10000
+hivemq  soft    nofile  10000
+root    hard    nofile  10000
+root    soft    nofile  10000
 ----
 
 
