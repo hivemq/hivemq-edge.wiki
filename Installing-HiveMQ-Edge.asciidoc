@@ -1,6 +1,6 @@
 :hivemq-windows-service: https://hivemq.com/additional-software/hivemq-windows-service.zip
 :sales-mail: mailto:sales@hivemq.com
-:config: https://github.com/hivemq/hivemq-community-edition/wiki/Configuration
+:config: https://github.com/hivemq/hivemq-edge/wiki/Configuration
 
 
 = General installation information
