@@ -2,9 +2,7 @@
 
 HiveMQ Edge is lightweight, Java MQTT Broker, MQTT-SN Gateway which unifies industrial protocols into standards compliant MQTT.
 
-:img: {repo}/raw/master/images
-
-image::{img}/edge-arch-simple-intro.png
+![edge-arch-simple-intro](https://github.com/hivemq/hivemq-edge/assets/5277936/a266027c-d1d6-41f9-80b2-bc821d15194f)
 
 = Table of Contents
 
