@@ -1,7 +1,7 @@
 = Table of Contents
 
 * https://github.com/hivemq/hivemq-edge/wiki/Introduction[Introduction]
-** https://github.com/hivemq/hivemq-edge/wiki/Introduction#hivemq-mqtt-compliance[HiveMQ MQTT compliance]
+** https://github.com/hivemq/hivemq-edge/wiki/Introduction#hivemq-mqtt-compliance[HiveMQ Edge MQTT compliance]
 *** https://github.com/hivemq/hivemq-edge/wiki/Introduction#supported-mqtt-versions[Supported MQTT versions]
 *** https://github.com/hivemq/hivemq-edge/wiki/Introduction#supported-mqtt-features[Supported MQTT features]
 *** https://github.com/hivemq/hivemq-edge/wiki/Introduction#additional-features[Additional features]
