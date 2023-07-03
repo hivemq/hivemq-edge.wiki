@@ -98,14 +98,14 @@ TIP: If you do not specify a name, it defaults to 'tcp-listener-{+port+}'.
 <hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 
     ...
-    <listeners>
+    <mqtt-listeners>
         ...
         <tcp-listener>
             <port>1883</port>
             <bind-address>0.0.0.0</bind-address>
             <name>my-tcp-listener</name>
         </tcp-listener>
-    </listeners>
+    </mqtt-listeners>
     ...
 </hivemq>
 ----
@@ -256,7 +256,7 @@ TIP: If you do not specify a name, it defaults to 'websocket-listener-{+port+}'.
 <?xml version="1.0"?>
 <hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 
-   <listeners>
+   <mqtt-listeners>
       <websocket-listener>
           <port>8000</port>
           <bind-address>0.0.0.0</bind-address>
@@ -269,7 +269,7 @@ TIP: If you do not specify a name, it defaults to 'websocket-listener-{+port+}'.
           <allow-extensions>true</allow-extensions>
       </websocket-listener>
        ...
-   </listeners>
+   </mqtt-listeners>
     ...
 </hivemq>
 ----
@@ -290,7 +290,7 @@ TIP: If you do not specify a name, it defaults to 'tls-websocket-listener-{+port
 <?xml version="1.0"?>
 <hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 
-   <listeners>
+   <mqtt-listeners>
       <tls-websocket-listener>
           <port>8000</port>
           <bind-address>0.0.0.0</bind-address>
@@ -311,7 +311,7 @@ TIP: If you do not specify a name, it defaults to 'tls-websocket-listener-{+port
            </tls>
       </tls-websocket-listener>
        ...
-   </listeners>
+   </mqtt-listeners>
     ...
 </hivemq>
 ----
