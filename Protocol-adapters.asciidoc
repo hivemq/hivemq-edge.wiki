@@ -5,6 +5,8 @@ that contribute this functionality as 'Protocol Adapters'. To contribute new pro
 requisite format and build them into your runtime. When contributed, the runtime will manage the lifecycle of these components and allow you to create
 any number of connections to your devices.
 
+=== Contributing Custom Adapters
+
 Each protocol is contributed to the runtime using the https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/java/util/ServiceLoader.html[ServiceLoader] framework. At the very
 least an adapter shall supply a protocol adapter factory implementation which is responsible for creating adapter instances (connections) as well managing configuration required
 to configure the connections and metadata about the type and nature of the connection.
@@ -57,22 +59,29 @@ public class SimulationProtocolAdapterFactory implements ProtocolAdapterFactory<
 ----
 
 To contribute your custom protocol adapter to the runtime, you should build jar including all of your dependencies, which defines your adapter factory type in the META-INF/services/com.hivemq.edge.modules.api.adapters.ProtocolAdapterFactory file and drop it into the HIVEMQ-HOME/modules/ directory.
-During start-up you will see the logging output "INFO  - Loaded 2 protocol adapters: ['ModBus TCP', 'OPC-UA Client']" which will let you know if your module has been discovered by the runtime.
+During start-up you will see the logging output below which will let you know if your module has been discovered by the runtime.
+
+[source,text]
+----
+INFO  - Loaded 2 protocol adapters: ['ModBus TCP', 'OPC-UA Client']
+----
+
+=== Example Custom Adapter Jar Structure
 
 [source,bash]
 ----
 + your-adapter.jar
-` META-INF/
+- META-INF/
     + services/
-     `-- com.hivemq.edge.modules.api.adapters.ProtocolAdapterFactory
-` com
+    -- com.hivemq.edge.modules.api.adapters.ProtocolAdapterFactory
+- com
     + yourorganisation
         + adapter
-         ` <ProtocolName>AdapterFactory
-         ` <ProtocolName>AdapterInformation
-         ` <ProtocolName>AdapterConfig
-         ` <ProtocolName>AdapterConfigConverter
-         ` <ProtocolName>Adapter
+        -- <ProtocolName>AdapterFactory
+        -- <ProtocolName>AdapterInformation
+        -- <ProtocolName>AdapterConfig
+        -- <ProtocolName>AdapterConfigConverter
+        -- <ProtocolName>Adapter
 ----
 
 
