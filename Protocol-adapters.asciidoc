@@ -13,11 +13,7 @@ For example the 'Simulation' protocol has a type of 'simulation' and a configura
 
 Each adapter instance much be identified by a unique '<id>' element within the adapter configuration. The uniqueness of the instance will be validated by the UI and API.
 
-=== Supported Adapters
-
-The adapters currently supported by the open-source project are detailed below.
-
-==== Simulation Adapter
+=== Simulation Adapter
 
 The simulation adapter enables the system to be configured to publish messages with random values through the protocol adapter layer on given interval. This enabled users
 to observe the behaviour of adapters in the system.
@@ -39,7 +35,7 @@ The example configuration below will publish random data at quality-of-service 1
 </simulation>
 ----
 
-===== Simulation Adapter Properties
+==== Simulation Adapter Properties
 
 [options="header",cols="<1m,<3e,<1m"]
 |===
@@ -51,7 +47,7 @@ The example configuration below will publish random data at quality-of-service 1
 |subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
 |===
 
-==== ModBus (TCP) Adapter
+=== ModBus (TCP) Adapter
 
 The ModBus adapter enabled connections to ModBus slaves via TCP. Presently the input registers can be read in the range 0-65534 (incl).
 The connection will sample the ModBus slave on a sampling time specified by the configuration. Each connection can be configured to only
@@ -81,7 +77,7 @@ Please see below for the example configuration.
 </modbus>
 ----
 
-===== ModBus (TCP) Adapter Properties
+==== ModBus (TCP) Adapter Properties
 
 [options="header",cols="<1m,<3e,<1m"]
 |===
@@ -102,7 +98,7 @@ Please see below for the example configuration.
 
 Each sample will be published as an array with each 16-bit index encoded as an 2 octet decimal value.
 
-==== OPC-UA Adapter
+=== OPC-UA Adapter
 
 === Contributing Custom Adapters
 
