@@ -1,0 +1,62 @@
+= Protocol Adapters
+
+HiveMQ Edge allows the runtime to connect to any proprietary protocol format and convert it into open standards MQTT. We refer to the components
+that contribute this functionality as 'Protocol Adapters'. To contribute new protocol adapters, you can create your own module that conforms to the
+requisite format and build them into your runtime. When contributed, the runtime will manage the lifecycle of these components and allow you to create
+any number of connections to your devices.
+
+Each protocol is contributed to the runtime using the https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/java/util/ServiceLoader.html[ServiceLoader] framework. At the very
+least an adapter shall supply a protocol adapter factory implementation which is responsible for creating adapter instances (connections) as well managing configuration required
+to configure the connections and metadata about the type and nature of the connection.
+
+A typical adapter shall provide at a minimum the following:
+
+com.<myorganisation>.adapter.
+
+* <ProtocolName>AdapterFactory - implements ProtocolAdapterFactory interface
+* <ProtocolName>AdapterInformation - implements ProtocolAdapterInformation interface
+* <ProtocolName>AdapterConfig - implements ProtocolAdapterInformation interface
+* <ProtocolName>AdapterConfigConverter - implements CustomConfig interface
+* <ProtocolName>Adapter - implements ProtocolAdapter (typically extends AbstractProtocolAdapter)
+
+The adapter factory that is contributed couples the various implementations together.
+
+.Example adapter factory
+[source,java]
+----
+
+public class SimulationProtocolAdapterFactory implements ProtocolAdapterFactory<SimulationAdapterConfig> {
+
+    @Override
+    public @NotNull ProtocolAdapterInformation getInformation() {
+        return SimulationProtocolAdapterInformation.INSTANCE;
+    }
+
+    @Override
+    public @NotNull ProtocolAdapter createAdapter(@NotNull final ProtocolAdapterInformation adapterInformation, @NotNull final ProtocolAdapterInput<SimulationAdapterConfig> input) {
+        return new SimulationProtocolAdapter(adapterInformation, input.getConfig(), input.getMetricRegistry());
+    }
+
+    @Override
+    public @NotNull SimulationAdapterConfig convertConfigObject(final @NotNull Map<@NotNull String, Object> config) {
+        return SimulationConfigConverter.convertConfig(config);
+    }
+
+    @Override
+    public Map<String, Object> unconvertConfigObject(final CustomConfig config) {
+        return SimulationConfigConverter.unconvertConfig(config);
+    }
+
+    @Override
+    public @NotNull Class<SimulationAdapterConfig> getConfigClass() {
+        return SimulationAdapterConfig.class;
+    }
+
+}
+
+----
+
+
+
+
+
