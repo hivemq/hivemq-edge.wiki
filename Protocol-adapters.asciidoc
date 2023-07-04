@@ -56,6 +56,23 @@ public class SimulationProtocolAdapterFactory implements ProtocolAdapterFactory<
 
 ----
 
+To contribute your custom protocol adapter to the runtime, you should build jar including all of your dependencies, which defines your adapter factory type in the META-INF/services/com.hivemq.edge.modules.api.adapters.ProtocolAdapterFactory file and drop it into the HIVEMQ-HOME/modules/ directory.
+During start-up you will see the logging output "INFO  - Loaded 2 protocol adapters: ['ModBus TCP', 'OPC-UA Client']" which will let you know if your module has been discovered by the runtime.
+
+`
++ your-adapter.jar
+` META-INF/
+    + services/
+     `-- com.hivemq.edge.modules.api.adapters.ProtocolAdapterFactory
+` com
+    + yourorganisation
+        + adapter
+         ` <ProtocolName>AdapterFactory
+         ` <ProtocolName>AdapterInformation
+         ` <ProtocolName>AdapterConfig
+         ` <ProtocolName>AdapterConfigConverter
+         ` <ProtocolName>Adapter
+`
 
 
 
