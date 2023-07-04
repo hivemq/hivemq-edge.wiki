@@ -15,7 +15,7 @@ Each adapter instance much be identified by a unique '<id>' element within the a
 
 === Supported Adapters
 
-We support the following adapters as part of the core open-source project.
+The adapters currently supported by the open-source project are detailed below.
 
 ==== Simulation Adapter
 
