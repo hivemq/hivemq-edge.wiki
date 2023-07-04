@@ -39,6 +39,18 @@ The example configuration below will publish random data at quality-of-service 1
 </simulation>
 ----
 
+===== Simulation Adapter Properties
+
+[options="header",cols="<1m,<3e,<1m"]
+|===
+
+|Property Name |Description |Format
+|id |The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|pollingIntervalMillis |Time in milliseconds between publish operations by the simulator|Integer
+|subscription > destination |The destination topic that will be published to by the adapter|String UTF-8
+|subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
+|===
+
 ==== ModBud (TCP) Adapter
 
 ==== OPC-UA Adapter
