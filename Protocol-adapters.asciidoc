@@ -5,6 +5,37 @@ that contribute this functionality as 'Protocol Adapters'. To contribute new pro
 requisite format and build them into your runtime. When contributed, the runtime will manage the lifecycle of these components and allow you to create
 any number of connections to your devices.
 
+=== Supported Adapters
+
+We support the following adapters as part of the core open-source project.
+
+==== Simulation Adapter
+
+The simulation adapter enables the system to be configured to publish messages with random values through the protocol adapter layer on given interval. This enabled users
+to observe the behaviour of adapters in the system.
+
+The example configuration below will publish random data at quality-of-service 1 to the destination topic 'topic'.
+
+ .Example simulation adapter configuration
+[source,xml]
+----
+ <simulation>
+    <id>test-simulation-server</id>
+    <pollingIntervalMillis>5000</pollingIntervalMillis>
+    <subscriptions>
+        <subscription>
+            <destination>test</destination>
+            <qos>1</qos>
+        </subscription>
+    </subscriptions>
+</simulation>
+----
+
+
+==== ModBud (TCP) Adapter
+
+==== OPC-UA Adapter
+
 === Contributing Custom Adapters
 
 Each protocol is contributed to the runtime using the https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/java/util/ServiceLoader.html[ServiceLoader] framework. At the very
@@ -83,7 +114,5 @@ INFO  - Loaded 2 protocol adapters: ['ModBus TCP', 'OPC-UA Client']
         -- <ProtocolName>AdapterConfigConverter
         -- <ProtocolName>Adapter
 ----
-
-
 
 
