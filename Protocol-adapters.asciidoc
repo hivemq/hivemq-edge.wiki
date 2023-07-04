@@ -97,6 +97,7 @@ Please see below for the example configuration.
 |subscription > holding-resisters > endIdx |The end index (inclusive) of the holding register to read|Integer 0-65534
 |subscription > destination |The destination topic that will be published to by the adapter|String UTF-8
 |subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
+|maxPollingErrorsBeforeRemoval |The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
 |===
 
 Each sample will be published as an array with each 16-bit index encoded as an 2 octet decimal value.
