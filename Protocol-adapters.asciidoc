@@ -5,6 +5,14 @@ that contribute this functionality as 'Protocol Adapters'. To contribute new pro
 requisite format and build them into your runtime. When contributed, the runtime will manage the lifecycle of these components and allow you to create
 any number of connections to your devices.
 
+=== Configuration ===
+
+Adapter instances can be added to the system using API, static configuration or the User interface. All 3 mechanisms result in the main config.xml file being updated
+with a new element sitting under the '<protocol-adapters>' element. Each adapter type has its own element name which matches the adapter type name in the ProtocolAdapterFactory.
+For example the 'Simulation' protocol has a type of 'simulation' and a configuration element of '<simulation></simulation>'.
+
+Each adapter instance much be identified by a unique '<id>' element within the adapter configuration. The uniqueness of the instance will be validated by the UI and API.
+
 === Supported Adapters
 
 We support the following adapters as part of the core open-source project.
@@ -30,7 +38,6 @@ The example configuration below will publish random data at quality-of-service 1
     </subscriptions>
 </simulation>
 ----
-
 
 ==== ModBud (TCP) Adapter
 
