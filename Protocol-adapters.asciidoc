@@ -51,7 +51,55 @@ The example configuration below will publish random data at quality-of-service 1
 |subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
 |===
 
-==== ModBud (TCP) Adapter
+==== ModBus (TCP) Adapter
+
+The ModBus adapter enabled connections to ModBus slaves via TCP. Presently the input registers can be read in the range 0-65534 (incl).
+The connection will sample the ModBus slave on a sampling time specified by the configuration. Each connection can be configured to only
+publish samples when changes in values are detected.
+
+Please see below for the example configuration.
+
+.Example ModBus (TCP) adapter configuration
+[source,xml]
+----
+ <modbus>
+    <id>modbus-connection</id>
+    <port>502</port>
+    <host>some-ip4-address</host>
+    <publishChangedDataOnly>true</publishChangedDataOnly>
+    <publishingInterval>500</publishingInterval>
+    <subscriptions>
+        <subscription>
+            <holding-registers>
+                <endIdx>1</endIdx>
+                <startIdx>0</startIdx>
+            </holding-registers>
+            <destination>test</destination>
+        </subscription>
+    </subscriptions>
+    <maxPollingErrorsBeforeRemoval>5</maxPollingErrorsBeforeRemoval>
+</modbus>
+----
+
+===== ModBus (TCP) Adapter Properties
+
+[options="header",cols="<1m,<3e,<1m"]
+|===
+
+|Property Name |Description |Format
+|id |The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|host |The host or ipv4/ipv6 of the ModBus device|String [a-zA-Z0-9-_]
+|port |The port to connect to|Integer 1-65535
+|publishChangedDataOnly |Should the adapter only publish data when a field value change is detected|Boolean
+|pollingIntervalMillis |Time in milliseconds between sampling|Integer
+|subscription > holding-resisters |A parent element to denote the subscriptions to the holding registers|AddressRange
+|subscription > holding-resisters > startIdx |The start index (inclusive) of the holding register to read|Integer 0-65534
+|subscription > holding-resisters > endIdx |The end index (inclusive) of the holding register to read|Integer 0-65534
+|subscription > destination |The destination topic that will be published to by the adapter|String UTF-8
+|subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
+|===
+
+Each sample will be published as an array with each 16-bit index encoded as an 2 octet decimal value.
 
 ==== OPC-UA Adapter
 
