@@ -16,7 +16,7 @@ to observe the behaviour of adapters in the system.
 
 The example configuration below will publish random data at quality-of-service 1 to the destination topic 'topic'.
 
- .Example simulation adapter configuration
+.Example simulation adapter configuration
 [source,xml]
 ----
  <simulation>
