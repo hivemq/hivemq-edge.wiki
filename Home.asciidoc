@@ -1,7 +1,20 @@
+:mqtt-org-url: https://mqtt.org
+:mqtt-essentials-series: https://www.hivemq.com/mqtt-essentials-wrap-up/
+:mqtt-wiki: https://github.com/mqtt/mqtt.github.io/wiki
+:oasis-committee: https://www.oasis-open.org/committees/
+:mqtt-3-1: https://public.dhe.ibm.com/software/dw/webservices/ws-mqtt/mqtt-v3r1.html
+:mqtt-3-1-1: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/mqtt-v3.1.1.html
+:mqtt-5-0: https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html
+:mqtt-sn: https://www.oasis-open.org/committees/document.php?document_id=66091&wg_abbrev=mqtt
+
+
 = Welcome To HiveMQ Edge Documentation
 
-HiveMQ Edge is lightweight, Java MQTT Broker & MQTT-SN Gateway which unifies industrial protocols into standards compliant MQTT at the Edge ready for backhaul into the connected enterprise by way of MQTT bridge backhaul connections.
+HiveMQ Edge is an {mqtt-essentials-series}[MQTT broker], {mqtt-sn}[MQTT-SN] gateway and modular protocol-conversion runtime optimised for Edge compute. HiveMQ Edge revolutionizes how enterprises consolidate and democratize data in the emerging age of Industry 4.0, Machine-to-Machine communication (M2M) and the Internet of Things.
+HiveMQ Edge implements the MQTT protocol, the de-facto M2M messaging standard, and through its 100% compliance to the specification, it is leading when it comes to professional adoption of all possibilities of the Internet of Things for companies.
+As members of the OASIS committee, the HiveMQ team was directly involved in the creation and release of {mqtt-5-0}[MQTT 5.0], the newest version of the lightweight protocol and is leading the development of the {oasis-committee}[MQTT-SN 2.0] standard.
 
 image::https://github.com/hivemq/hivemq-edge/assets/2924684/f7e89b69-448a-46ad-acc9-c152e26fbedd[]
 
-Please refer to the page navigation to find topics.
+Please refer to the page navigation to find topics of interest.
+
