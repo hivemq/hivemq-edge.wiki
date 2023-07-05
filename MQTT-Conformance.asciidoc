@@ -10,14 +10,7 @@
 :shared-subscriptions: https://github.com/hivemq/hivemq-community-edition/wiki/Shared-Subscriptions
 :websockets: https://github.com/hivemq/hivemq-community-edition/wiki/Listener-configuration
 
-= Introduction
-
-HiveMQ Edge is an {mqtt-org-url}[MQTT broker^], {mqtt-sn}[MQTT-SN gateway^] and modular protocol-conversion runtime optimised for Edge compute. HiveMQ Edge revolutionizes how enterprises consolidate and demoncratize data in the emerging age of Industry 4.0, Machine-to-Machine communication (M2M) and the Internet of Things. +
-HiveMQ Edge implements the {mqtt-wiki}[MQTT protocol^], the de-facto M2M messaging standard,
-and through its 100% compliance to the specification, it is leading when it comes to professional
-adoption of all possibilities of the Internet of Things for companies. +
-As members of the {oasis-committee}[OASIS committee^], the HiveMQ team was directly involved in the creation and release of {mqtt-5-0}[MQTT 5.0^], the newest version of the lightweight protocol and is leading the development of the {mqtt-sn}[MQTT-SN 2.0^] standard.
-
+= MQTT Conformance
 
 [TIP]
 .New to MQTT?
