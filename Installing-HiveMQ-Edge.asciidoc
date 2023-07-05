@@ -1,11 +1,9 @@
-:hivemq-windows-service: https://hivemq.com/additional-software/hivemq-windows-service.zip
 :sales-mail: mailto:sales@hivemq.com
 :config: https://github.com/hivemq/hivemq-edge/wiki/Configuration
 
-
 = General installation information
 
-HiveMQ CE can be packaged into a zip file, which contains the executables, init scripts and sample configurations.
+HiveMQ Edge can be packaged into a zip file, which contains the executables, init scripts and sample configurations.
 
 The zip contains the following directories:
 
@@ -185,14 +183,14 @@ cd /opt/hivemq
 
 ==== Verify if HiveMQ is running
 
-Check if HiveMQ is listening to the default port for MQTT
+Check if HiveMQ Edge is listening to the default port for MQTT
 
 [source,bash]
 ----
 netstat -an | grep 1883
 ----
 
-If you're running HiveMQ as daemon:
+If you're running HiveMQ Edge as daemon:
 
 [source,bash]
 ----
@@ -205,13 +203,13 @@ If you're running HiveMQ as daemon:
 
 === Manual installation
 
-. Clone the repository from https://github.com/hivemq/hivemq-community-edition.git and run `./gradlew clean hivemqZip`
+. Clone the repository from https://github.com/hivemq/hivemq-edge.git and run `./gradlew clean hivemqZip`
 
-. Extract the +hivemq-ce-<version>.zip+ file in the build\zip folder of the repository to +C:\hivemq+ using your favorite Zip unpack utility.
+. Extract the +hivemq-edge-<version>.zip+ file in the build\zip folder of the repository to +C:\hivemq+ using your favorite Zip unpack utility.
 
 === Installation as Windows Service
 
-The steps to install HiveMQ as a Windows Service are:
+The steps to install HiveMQ Edge as a Windows Service are:
 
 . Download the +hivemq-windows-service.zip+ file from {hivemq-windows-service}[here^]
 
@@ -230,14 +228,13 @@ Therefore it might be necessary to right click the +installService.bat+ and sele
 
 === Starting HiveMQ
 
-The following instructions show how to start HiveMQ after installing:
+The following instructions show how to start HiveMQ Edge after installing:
 
 Double click on the +run.bat+ file.
 
 IMPORTANT: Please keep in mind that a click with the left mouse button (QuickEdit) stops the output of the command line.
-When you click the command line before +"Started HiveMQT in xxx ms"+ is displayed, the HiveMQ start up is interrupted and needs to be continued via a click of the right mouse button.
+When you click the command line before +"Started HiveMQ in xxx ms"+ is displayed, the HiveMQ start up is interrupted and needs to be continued via a click of the right mouse button.
 A click after the HiveMQ start up has no impact on the execution of HiveMQ.
-
 
 === Verify if HiveMQ is running
 
