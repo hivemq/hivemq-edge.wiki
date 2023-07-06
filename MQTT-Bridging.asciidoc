@@ -430,9 +430,9 @@ Go to MQTT Bridges -> Add bridge connection and add the following values
 * In the `Security` Tab in HiveMQ Edge enable Transport Layer Security (TLS)
 * Add a local or remote subscription
 
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/5da8b1fd-b73b-46f3-b7bc-9502b47eadd0[]
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/5da8b1fd-b73b-46f3-b7bc-9502b47eadd0[alt=UI-Screenshot-1,width=550]
 
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/e8066cab-0b30-4b6f-bddf-b8b048f5ae25[]
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/e8066cab-0b30-4b6f-bddf-b8b048f5ae25[alt=UI-Screenshot-2,width=550]
 
 === Via configuration file
 
