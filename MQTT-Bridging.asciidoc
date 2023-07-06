@@ -423,9 +423,6 @@ To connect HiveMQ Edge with HiveMQ Cloud for free, can login to https://console.
 
 Go to MQTT Bridges -> Add bridge connection and add the following values
 
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/e47daae5-893f-410b-a4fd-39fc85d2aa60[]
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/99c1c62a-7201-45ab-bd55-fbcbadb4e407[]
-
 * Host <- `<your-cluster-url>.hivemq.cloud`
 * Port <- `8883`
 * Username <- `<your-username>` from Access Management in HiveMQ Cloud
@@ -433,8 +430,9 @@ image::https://github.com/hivemq/hivemq-edge/assets/5277936/99c1c62a-7201-45ab-b
 * In the `Security` Tab in HiveMQ Edge enable Transport Layer Security (TLS)
 * Add a local or remote subscription
 
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/e47daae5-893f-410b-a4fd-39fc85d2aa60[]
-image::https://github.com/hivemq/hivemq-edge/assets/5277936/99c1c62a-7201-45ab-bd55-fbcbadb4e407[]
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/5da8b1fd-b73b-46f3-b7bc-9502b47eadd0[]
+
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/e8066cab-0b30-4b6f-bddf-b8b048f5ae25[]
 
 === Via configuration file
 
