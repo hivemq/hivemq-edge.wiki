@@ -120,15 +120,82 @@ Example bridge configuration with all remote broker settings:
 |`mqtt`                   |                     |no          |Remote subscriptions, see https://github.com/hivemq/hivemq-edge/wiki/MQTT-Bridging#bridge-topic-mapping[remote-subscriptions]
 |===
 
+==== Authentication config
+
+HiveMQ Edge bridges support MQTT username/password based authentication.
+
+```xml
+<hivemq>
+...
+    <mqtt-bridges>
+        <mqtt-bridge>
+            ...
+            <remote-broker>
+                <authentication>
+                    <mqtt-simple-authentication>
+                        <username>user1</username>
+                        <password>pass1</password>
+                    </mqtt-simple-authentication>
+                </authentication>
+              </remote-broker>
+              ...
+        </mqtt-bridge>
+    </mqtt-bridges>
+...
+</hivemq>
+```
+
 .`authentication` element options
 [options="header",cols="<2m,<2m,^2m,<3e"]
 |===
 |Name                     |Default              |Mandatory   |Description
-|`mqtt-simple-authentication.username`                   |                     |yes ?        |Unique identifier for this bride.
-|`mqtt-simple-authentication.password`                   |                 |yes ?        |Unique identifier for this bride.
+|`username`                   |                     |yes         |Username
+|`password`                   |                 |yes         |Password
 |===
 
 ==== TLS config
+
+Secured connections can be configured with the `tls` configuration section.
+
+```xml
+<hivemq>
+...
+    <mqtt-bridges>
+        <mqtt-bridge>
+            <remote-broker>
+                <tls>
+                    <enabled>true</enabled>
+                    <keystore>
+                        <path>/path/to/keystore.jks</path>
+                        <password>pass2</password>
+                        <private-key-password>pass3</private-key-password>
+                    </keystore>
+                    <truststore>
+                        <path>/path/to/truststore.jks</path>
+                        <password>pass4</password>
+                    </truststore>
+                    <cipher-suites>
+                        <cipher-suite>TLS_RSA_WITH_AES_128_CBC_SHA</cipher-suite>
+                        <cipher-suite>TLS_RSA_WITH_AES_256_CBC_SHA256</cipher-suite>
+                        <cipher-suite>SSL_RSA_WITH_3DES_EDE_CBC_SHA</cipher-suite>
+                    </cipher-suites>
+                    <protocols>
+                        <protocol>TLSv1.2</protocol>
+                        <protocol>TLSv1.3</protocol>
+                    </protocols>
+                    <handshake-timeout>10</handshake-timeout>
+                    <verify-hostname>true</verify-hostname>
+                </tls>
+                ...
+            </remote-broker>
+            ...
+        </mqtt-bridge>
+    </mqtt-bridges>
+...
+</hivemq>
+```
+
+Mutual TLS (using client certificate) is automatically enabled if the keystore is set.
 
 .`tls` element options
 [options="header",cols="<2m,<2m,^2m,<3e"]
@@ -143,6 +210,30 @@ Example bridge configuration with all remote broker settings:
 |`verify-hostname`        | true                            |no          |If the server certificate hostname should be verified
 |===
 
+```xml
+<hivemq>
+...
+    <mqtt-bridges>
+        <mqtt-bridge>
+            <remote-broker>
+                <tls>
+                    <keystore>
+                        <path>/path/to/keystore.jks</path>
+                        <password>pass2</password>
+                        <private-key-password>pass3</private-key-password>
+                    </keystore>
+                    ...
+                </tls>
+                ...
+            </remote-broker>
+            ...
+        </mqtt-bridge>
+    </mqtt-bridges>
+...
+</hivemq>
+```
+
+
 .`keystore` element options
 [options="header",cols="<2m,<2m,^2m,<3e"]
 |===
@@ -151,6 +242,28 @@ Example bridge configuration with all remote broker settings:
 |`password`               |                     |yes         |Password for the keystore.
 |`private-key-password`   |                     |yes         |Password for the private key in the keystore.
 |===
+
+```xml
+<hivemq>
+...
+    <mqtt-bridges>
+        <mqtt-bridge>
+            <remote-broker>
+                <tls>
+                    <truststore>
+                        <path>/path/to/truststore.jks</path>
+                        <password>pass4</password>
+                    </truststore>
+                   ...
+                </tls>
+                ...
+            </remote-broker>
+            ...
+        </mqtt-bridge>
+    </mqtt-bridges>
+...
+</hivemq>
+```
 
 .`truststore` element options
 [options="header",cols="<2m,<2m,^2m,<3e"]
@@ -161,6 +274,28 @@ Example bridge configuration with all remote broker settings:
 |===
 
 ==== Remote Broker connection MQTT config
+
+```xml
+<hivemq>
+...
+    <mqtt-bridges>
+        <mqtt-bridge>
+            <id>my-hivemq-cloud-bridge</id>
+            <remote-broker>
+                <mqtt>
+                    <clean-start>true</clean-start>
+                    <client-id>my-custom-mqtt-client-identifier</client-id>
+                    <keep-alive>60</keep-alive>
+                    <session-expiry>3600</session-expiry>
+                </mqtt>
+                ...
+            </remote-broker>
+            ...
+        </mqtt-bridge>
+    </mqtt-bridges>
+...
+</hivemq>
+```
 
 .`mqtt` element options
 [options="header",cols="<2m,<2m,^2m,<3e"]
