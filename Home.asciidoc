@@ -14,7 +14,7 @@ HiveMQ Edge is an {mqtt-essentials-series}[MQTT broker], {mqtt-sn}[MQTT-SN] gate
 HiveMQ Edge implements the MQTT protocol, the de-facto M2M messaging standard, and through its 100% compliance to the specification, it is leading when it comes to professional adoption of all possibilities of the Internet of Things for companies.
 As members of the OASIS committee, the HiveMQ team was directly involved in the creation and release of {mqtt-5-0}[MQTT 5.0], the newest version of the lightweight protocol and is leading the development of the {oasis-committee}[MQTT-SN 2.0] standard.
 
-<img width="1232" alt="simple-edge-arch-v2" src="https://github.com/hivemq/hivemq-edge/assets/2924684/e9a9c5d3-5bca-493b-bf2a-fb4d1df6ee87">
+image::https://github.com/hivemq/hivemq-edge/assets/2924684/e9a9c5d3-5bca-493b-bf2a-fb4d1df6ee87[]
 
 
 Please refer to the page navigation to find topics of interest.
