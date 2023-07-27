@@ -128,3 +128,22 @@ By default, JWTs issued by the authenticate endpoint expiry after 30 minutes. Yo
 |keystore.password              |none                               |yes        |The password to open the key store
 |keystore.private-key-password  |none                               |no         |The password for the private key (if any)
 |===
+
+== Using The API
+
+The API is generated from jax-rs compliant web-service definitions based on the Open-API specification. The latest version of the specification document can be generated from the source repository using the supplied gradle task.
+
+[source,bash]
+----
+./gradlew :openApiSpec
+----
+
+Alternatively, you can also refer to the version controlled document which is available from:
+
+https://raw.githubusercontent.com/hivemq/hivemq-edge/master/ext/hivemq-edge-openapi-<version>.yaml[Open Api Yaml]
+
+The API provides functionality to control the adding, removing, modification and runtime control of MQTT Bridges and Protocol Adapters. It also provides the ability to set up and modify UNS configuration. For a fully listing of services, please refer to the open-api document.
+
+
+
+
