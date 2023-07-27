@@ -141,7 +141,7 @@ The API is generated from jax-rs compliant web-service definitions based on the 
 
 Alternatively, you can also refer to the version controlled document which is available from:
 
-https://raw.githubusercontent.com/hivemq/hivemq-edge/master/ext/hivemq-edge-openapi-<version>.yaml[Open Api Yaml]
+https://raw.githubusercontent.com/hivemq/hivemq-edge/master/ext/hivemq-edge-openapi-2023.2.yaml[Latest Open Api Yaml]
 
 The API provides functionality to control the adding, removing, modification and runtime control of MQTT Bridges and Protocol Adapters. It also provides the ability to set up and modify UNS configuration. For a fully listing of services, please refer to the open-api document.
 
