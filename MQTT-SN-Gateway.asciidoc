@@ -25,8 +25,10 @@ HiveMQ Edge comes with an MQTT-SN (MQTT for Sensor Networks) built in. The Hive 
 <hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <mqtt-sn>
         <predefined-topics>
-            <topicName>foo</topicName>
-            <alias>1</alias>
+            <predefined-topic>
+                <topicName>foo</topicName>
+                <alias>1</alias>
+            </predefined-topic>
         </predefined-topics>
         <gateway-id>1</gateway-id>
     </mqtt-sn>
