@@ -37,15 +37,16 @@ The example configuration below will publish random data at quality-of-service 1
 
 ==== Simulation Adapter Properties
 
-[options="header",cols="<1m,<3e,<1m"]
+[options="header",cols="<1m,<1m,<1m,<3e,<1m"]
 |===
 
-|Property Name |Description |Format
-|id |The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
-|pollingIntervalMillis |Time in milliseconds between publish operations by the simulator|Integer
-|subscription > destination |The destination topic that will be published to by the adapter|String UTF-8
-|subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
+|Property Name |Default |Mandatory |Description |Format
+|id | |yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|pollingIntervalMillis |10000|no|Time in milliseconds between publish operations by the simulator|Integer
+|subscription > destination ||yes|The destination topic that will be published to by the adapter|String UTF-8
+|subscription > qos |0|no|The quality of service that will be used for the publish operation|Integer 0-2
 |===
+
 
 === ModBus (TCP) Adapter
 
@@ -79,26 +80,234 @@ Please see below for the example configuration.
 
 ==== ModBus (TCP) Adapter Properties
 
-[options="header",cols="<1m,<3e,<1m"]
+[options="header",cols="<1m,<1m,<1m,<3e,<1m"]
 |===
-
-|Property Name |Description |Format
-|id |The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
-|host |The host or ipv4/ipv6 of the ModBus device|String [a-zA-Z0-9-_]
-|port |The port to connect to|Integer 1-65535
-|publishChangedDataOnly |Should the adapter only publish data when a field value change is detected|Boolean
-|pollingIntervalMillis |Time in milliseconds between sampling|Integer
-|subscription > holding-resisters |A parent element to denote the subscriptions to the holding registers|AddressRange
-|subscription > holding-resisters > startIdx |The start index (inclusive) of the holding register to read|Integer 0-65534
-|subscription > holding-resisters > endIdx |The end index (inclusive) of the holding register to read|Integer 0-65534
-|subscription > destination |The destination topic that will be published to by the adapter|String UTF-8
-|subscription > qos |The quality of service that will be used for the publish operation|Integer 0-2
-|maxPollingErrorsBeforeRemoval |The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
+|Property Name |Default |Mandatory |Description |Format
+|id ||yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|host ||yes|The host or ipv4/ipv6 of the ModBus device|String [a-zA-Z0-9-_]
+|port ||yes|The port to connect to|Integer 1-65535
+|publishChangedDataOnly |true|no|Should the adapter only publish data when a field value change is detected|Boolean
+|publishingInterval |1000|no |Time in milliseconds between sampling|Integer
+|subscription > holding-resisters ||no|A parent element to denote the subscriptions to the holding registers|AddressRange
+|subscription > holding-resisters > startIdx |0|no|The start index (inclusive) of the holding register to read|Integer 0-65534
+|subscription > holding-resisters > endIdx |1|no|The end index (inclusive) of the holding register to read|Integer 0-65534
+|subscription > destination ||yes|The destination topic that will be published to by the adapter|String UTF-8
+|subscription > qos |0|no|The quality of service that will be used for the publish operation|Integer 0-2
+|maxPollingErrorsBeforeRemoval |10|no|The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
 |===
 
 Each sample will be published as an array with each 16-bit index encoded as an 2 octet decimal value.
 
-=== OPC-UA Adapter
+=== OPC UA Adapter
+
+The OPC UA adapter enables connections to OPC UA servers. The connection creates subscriptions with the OPC UA Server, it is also capable to discover available nodes on the server.
+
+Subscriptions to OPC Nodes can be made to nodeIDs that represent a value or nodes that represent an object or structure. Only changed values and an initial value when setting up the subscription are published.
+
+.Example MQTT message payload resulting from subscribing to a value
+[source,json]
+----
+{
+"value": 1000
+}
+----
+
+.Example MQTT message payload resulting from subscribing to an object/struct
+[source,json]
+----
+{
+  "value": {
+    "Position_Reached": false,
+    "Target_Position": 2700,
+    "Increment": 0,
+    "Actual_Position": 0,
+    "Config": {
+      "Ref_Pos": 0,
+      "Loop_Value": 0
+    }
+  }
+}
+----
+
+
+Please see below for the example configuration.
+
+.Example minimal OPC UA adapter configuration (anonymous authentication)
+[source,xml]
+----
+<opc-ua-client>
+    <id>opc-example</id>
+    <uri>opc.tcp://my-opc-server-uri-or-ip:4840</uri>
+    <subscriptions>
+        <subscription>
+            <node>ns=3;s="node-name"</node>
+            <mqtt-topic>my/mqtt/topic/1</mqtt-topic>
+        </subscription>
+    </subscriptions>
+</opc-ua-client>
+----
+
+.Example full OPC UA adapter configuration
+[source,xml]
+----
+<hivemq>
+...
+    <protocol-adapters>
+        <opc-ua-client>
+            <id>full-opc-example</id>
+            <uri>opc.tcp://my-opc-server-uri-or-ip:4840</uri>
+            <auth>
+                <basic>
+                    <username>my-user</username>
+                    <password>secret</password>
+                </basic>
+            </auth>
+            <tls>
+                <enabled>true</enabled>
+                <keystore>
+                    <path>/path/to/my/keystore.jks</path>
+                    <password>keystore-password</password>
+                    <private-key-password>key-password</private-key-password>
+                </keystore>
+                <truststore>
+                    <path>/path/to/my/truststore.jks</path>
+                    <password>truststore-password</password>
+                </truststore>
+            </tls>
+            <security>
+                <policy>BASIC256SHA256</policy>
+            </security>
+            <subscriptions>
+                <subscription>
+                    <node>ns=3;s="node-name"</node>
+                    <mqtt-topic>my/mqtt/topic/1</mqtt-topic>
+                    <qos>2</qos>
+                    <message-expiry-interval>60</message-expiry-interval>
+                    <publishing-interval>1000</publishing-interval>
+                    <server-queue-size>1</server-queue-size>
+                </subscription>
+                <subscription>
+                    <node>ns=3;i=101</node>
+                    <mqtt-topic>my/mqtt/topic/2</mqtt-topic>
+                </subscription>
+            </subscriptions>
+        </opc-ua-client>
+    </protocol-adapters>
+...
+</hivemq>
+----
+
+
+
+
+==== OPC UA Adapter Properties
+
+[options="header",cols="<1m,<1m,<1m,<3e,<1m"]
+|===
+|Property Name |Default |Mandatory |Description |Format
+|id ||yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|uri ||yes|URI of the OPC-UA server to connect to|URI
+|auth | none|no|Authentication mechanism|
+|tls |no TLS|no|TLS configuration|Boolean
+|security > policy |`NONE`|no|OPC UA Security Policy to use |`NONE`, `BASIC128RSA15`, `BASIC256`, `BASIC256SHA256`, `AES128_SHA256_RSAOAEP`, `AES256_SHA256_RSAPSS`.
+|subscriptions ||yes |A parent element to denote the subscriptions to the OPC UA server|
+|subscription > node ||yes |The OPC UA node id to subscribe to| OPC UA parseable node identifier. Example: `ns=3;s="Temperature"` or `ns=1;i=101`
+|subscription > mqtt-topic ||yes |The MQTT topic to publish the changed values to| MQTT topic
+|subscription > qos |0|no |The MQTT topic to publish the changed values to| MQTT topic
+|subscription > message-expiry-interval |no expiry|no |The message expiry in seconds that is used for the MQTT message| Integer 1-4294967294
+|subscription > publishing-interval |1000|no |OPC UA publishing interval in milliseconds for this subscription on the server| Integer >1
+|subscription > server-queue-size |1|no |OPC UA queue size for this subscription on the server| Integer >1
+|===
+
+===== OPC UA Authentication
+
+HiveMQ Edge supports basic authentication and x509 authentication against OPC UA servers.
+
+====== OPC UA Authentication Basic
+
+.Basic auth example
+[source,xml]
+----
+...
+<opc-ua-client>
+...
+    <auth>
+        <basic>
+            <username>my-user</username>
+            <password>secret</password>
+        </basic>
+    </auth>
+...
+</opc-ua-client>
+...
+----
+
+====== OPC UA Authentication X509
+
+
+IMPORTANT: To use `x509` authentication, the TLS configuration must be set and a keystore must be configured.
+
+
+.X509 auth example
+[source,xml]
+----
+...
+<opc-ua-client>
+...
+    <auth>
+        <x509/>
+    </auth>
+...
+</opc-ua-client>
+...
+----
+
+===== OPC UA TLS configuration
+
+HiveMQ Edge supports connections to OPC UA servers with TLS and mutual TLS.
+To utilize mTLS specify a keystore and enable `x509` authentication.
+
+.Minimal TLS example using system truststore
+[source,xml]
+----
+<opc-ua-client>
+            ...
+            <tls>
+                <enabled>true</enabled>
+            </tls>
+            ...
+        </opc-ua-client>
+----
+
+.TLS example with mutual TLS and custom truststore
+[source,xml]
+----
+<opc-ua-client>
+            ...
+            <tls>
+                <enabled>true</enabled>
+                <keystore>
+                    <path>/path/to/my/keystore.jks</path>
+                    <password>keystore-password</password>
+                    <private-key-password>key-password</private-key-password>
+                </keystore>
+                <truststore>
+                    <path>/path/to/my/truststore.jks</path>
+                    <password>truststore-password</password>
+                </truststore>
+            </tls>
+            ...
+        </opc-ua-client>
+----
+
+[options="header",cols="<1m,<1m,<1m,<3e"]
+|===
+|Property Name |Default |Mandatory |Description
+|enabled |false|yes|If TLS is enabled
+|keystore ||no|Keystore that contains the private key and certificate chain for the client certificate.
+|truststore |System truststore |no|Truststore to verify the server certificate against
+|===
+
 
 === Contributing Custom Adapters
 
