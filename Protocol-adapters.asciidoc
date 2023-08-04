@@ -271,33 +271,33 @@ To utilize mTLS specify a keystore and enable `x509` authentication.
 [source,xml]
 ----
 <opc-ua-client>
-            ...
-            <tls>
-                <enabled>true</enabled>
-            </tls>
-            ...
-        </opc-ua-client>
+    ...
+    <tls>
+        <enabled>true</enabled>
+    </tls>
+    ...
+</opc-ua-client>
 ----
 
 .TLS example with mutual TLS and custom truststore
 [source,xml]
 ----
 <opc-ua-client>
-            ...
-            <tls>
-                <enabled>true</enabled>
-                <keystore>
-                    <path>/path/to/my/keystore.jks</path>
-                    <password>keystore-password</password>
-                    <private-key-password>key-password</private-key-password>
-                </keystore>
-                <truststore>
-                    <path>/path/to/my/truststore.jks</path>
-                    <password>truststore-password</password>
-                </truststore>
-            </tls>
-            ...
-        </opc-ua-client>
+    ...
+    <tls>
+        <enabled>true</enabled>
+        <keystore>
+            <path>/path/to/my/keystore.jks</path>
+            <password>keystore-password</password>
+            <private-key-password>key-password</private-key-password>
+        </keystore>
+        <truststore>
+            <path>/path/to/my/truststore.jks</path>
+            <password>truststore-password</password>
+        </truststore>
+    </tls>
+    ...
+</opc-ua-client>
 ----
 
 [options="header",cols="<1m,<1m,<1m,<3e"]
