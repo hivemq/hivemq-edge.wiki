@@ -1,4 +1,4 @@
-= Dynamic Configuration
+= Mutable & Immutable Configuration
 
 HiveMQ Edge is designed to be run in both container & standalone environments. When run in containers, the configuration is considered immutable since changes
 to the underlying config.xml would be lost during some scaling/deployment event. For that reason, configuration enables the user to selectively decide whether
