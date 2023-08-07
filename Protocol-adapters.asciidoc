@@ -84,15 +84,15 @@ Please see below for the example configuration.
 |===
 |Property Name |Default |Mandatory |Description |Format
 |id ||yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
-|host ||yes|The host or ipv4/ipv6 of the ModBus device|String [a-zA-Z0-9-_]
+|host ||yes|The host or ipv4/ipv6 of the ModBus device|URI
 |port ||yes|The port to connect to|Integer 1-65535
 |publishChangedDataOnly |true|no|Should the adapter only publish data when a field value change is detected|Boolean
 |publishingInterval |1000|no |Time in milliseconds between sampling|Integer
 |subscription > holding-resisters ||no|A parent element to denote the subscriptions to the holding registers|AddressRange
 |subscription > holding-resisters > startIdx |0|no|The start index (inclusive) of the holding register to read|Integer 0-65534
 |subscription > holding-resisters > endIdx |1|no|The end index (inclusive) of the holding register to read|Integer 0-65534
-|subscription > destination ||yes|The destination topic that will be published to by the adapter|String UTF-8
-|subscription > qos |0|no|The quality of service that will be used for the publish operation|Integer 0-2
+|subscription > destination ||yes|The destination topic that will be published to by the adapter|MQTT Topic
+|subscription > qos |0|no|The quality of service that will be used for the publish operation|MQTT QoS
 |maxPollingErrorsBeforeRemoval |10|no|The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
 |===
 
@@ -213,7 +213,7 @@ Please see below for the example configuration.
 |subscriptions ||yes |A parent element to denote the subscriptions to the OPC UA server|
 |subscription > node ||yes |The OPC UA node id to subscribe to| OPC UA parseable node identifier. Example: `ns=3;s="Temperature"` or `ns=1;i=101`
 |subscription > mqtt-topic ||yes |The MQTT topic to publish the changed values to| MQTT topic
-|subscription > qos |0|no |The MQTT topic to publish the changed values to| MQTT topic
+|subscription > qos |0|no |The MQTT Quality of Service to publish at| MQTT QoS
 |subscription > message-expiry-interval |no expiry|no |The message expiry in seconds that is used for the MQTT message| Integer 1-4294967294
 |subscription > publishing-interval |1000|no |OPC UA publishing interval in milliseconds for this subscription on the server| Integer >1
 |subscription > server-queue-size |1|no |OPC UA queue size for this subscription on the server| Integer >1
