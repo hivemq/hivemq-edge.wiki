@@ -42,7 +42,7 @@ git clone https://github.com/hivemq/hivemq-edge.git
 
 cd hivemq-edge
 
-./gradlew clean hivemqZip
+./gradlew :hivemqEdgeZip
 ----
 . Go to the folder containing the zip file
 +
@@ -62,7 +62,7 @@ unzip hivemq-edge-<version>.zip
 +
 [source,bash]
 ----
-ln -s /opt/hivemq-edge-<version> /opt/hivemq-edge
+ln -s /opt/hivemq-edge-<version> /opt/hivemq
 ----
 
 . Create HiveMQ user
@@ -77,8 +77,8 @@ useradd -d /opt/hivemq hivemq
 [source,bash]
 ----
 chown -R hivemq:hivemq /opt/hivemq-edge-<version>
-chown -R hivemq:hivemq /opt/hivemq-edge
-cd /opt/hivemq-edge
+chown -R hivemq:hivemq /opt/hivemq
+cd /opt/hivemq
 chmod +x ./bin/run.sh
 ----
 
