@@ -39,6 +39,42 @@ TIP: HiveMQ Edge comes with many example configurations to get you started quick
 `conf/examples/configuration` folder. If you want to use one of the example configurations, copy it to the `conf` folder
 and name it `config.xml`.
 
+== Usage Tracking
+HiveMQ Edge optionally sends data to servers to help us monitor usage patterns to help us to make the product better over time. No sensitive
+data is sent, we only capture that will help us make the product more effective. The table below lists the usage events we track the data that is
+sent. You can configure HiveMQ Edge to stop sending tracking data using the config outlined below.
+
+
+.Tracking usage events
+[options="header",cols="<1m,<3m,3m"]
+|===
+
+|Name                           |Data                            |Description
+
+|EDGE_STARTED                      |Installation ID, Remote Address, Timestamp, Version, Session Token, VM Version, OS Architecture, OS Name, OS Version, Processor Count, VM Max Memory                 | Sent to signify an Edge instance coming online.
+|EDGE_PING                      |Installation ID, Remote Address, Timestamp, Version, Session Token | Sent periodically to demonstrate internet connectivity
+|ADAPTER_STARTED                      |Installation ID, Remote Address, Timestamp, Version, Session Token, Adapter Type | Sent when an adapter starts
+|ADAPTER_ERROR                      |Installation ID, Remote Address, Timestamp, Version, Session Token, Adapter Type, Nature Of Error | Sent when an adapter encounters an unforeseen error
+|BRIDGE_STARTED                      |Installation ID, Remote Address, Timestamp, Version, Session Token, Adapter Type, Cloud Connection | Sent when a bridge starts, helps to determine if a bridge connects to HiveMQ Cloud
+|BRIDGE_ERROR                      |Installation ID, Remote Address, Timestamp, Version, Session Token, Nature Of Error | Sent when a bridge encounters an unforeseen error
+
+|===
+
+
+If you wish to switch usage tracking off, you can configure the following XML snippet in your config.xml.
+
+.Disabling Usage Tracking
+[source,xml]
+----
+<?xml version="1.0"?>
+<hivemq xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <usage-tracking>
+        <enabled>false</enabled>
+    </usage-tracking>
+</hivemq>
+----
+
+
 [#environment]
 == Environment variables
 
