@@ -41,9 +41,8 @@ and name it `config.xml`.
 
 == Usage Tracking
 HiveMQ Edge optionally sends data to servers to help us monitor usage patterns to help us to make the product better over time. No sensitive
-data is sent, we only capture data that will help us make the product more effective. The table below lists the usage events we track the data that is
+data is sent, we only capture data that will help us make the product more effective. The table below lists the usage events we track along with the data that is
 sent. You can configure HiveMQ Edge to stop sending tracking data using the config outlined below.
-
 
 .Tracking usage events
 [options="header",cols="<1m,<3m,3m"]
