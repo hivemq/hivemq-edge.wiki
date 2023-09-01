@@ -203,7 +203,7 @@ If you're running HiveMQ Edge as daemon:
 
 === Manual installation
 
-. Clone the repository from https://github.com/hivemq/hivemq-edge.git and run `./gradlew clean hivemqZip`
+. Clone the repository from https://github.com/hivemq/hivemq-edge.git and run `./gradlew clean hivemqEdgeZip`
 
 . Extract the +hivemq-edge-<version>.zip+ file in the build\zip folder of the repository to +C:\hivemq+ using your favorite Zip unpack utility.
 
