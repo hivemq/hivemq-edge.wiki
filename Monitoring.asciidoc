@@ -62,7 +62,7 @@ There are five different types of Metrics available. The following table shows a
 
 |===
 
-The following table lists metrics that are available for monitoring HiveMQ CE:
+The following table lists metrics that are available for monitoring HiveMQ Edge:
 
 [#available-metrics]
 .Available standard metric details
