@@ -442,7 +442,7 @@ for Byte-Addresses
 ----
 Example: `%I205.0` or ´ `%QB207`
 
-Where the `Memory-Area-Code` is one of `I`(Inputs), `Q`(Outputs), `D`(Direct peripheral access), `M`(Markers), `C`(Counter), `T`(Timer), `DB`(Data block), `LD`(Local data).
+Where the `Memory-Area-Code` is one of `I`(Inputs), `Q`(Outputs), `D`(Direct peripheral access), `M`(Markers), `C`(Counter), `T`(Timer), `DB`(Data block).
 
 And `Memory-Size-Code` describes the size of the variable value. The codes are `X`(1 bit or 8 bytes), `B`(1 byte), `W`(2 bytes), `D`(4 bytes). See the types table for more info which code maps to which type.
 
