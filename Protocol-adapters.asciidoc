@@ -451,13 +451,15 @@ And `Memory-Size-Code` describes the size of the variable value. The codes are `
 
 The data block addressing scheme is:
 
-`%DB<Data-Block-Number>:<Start-Byte-Address>.<Bit-Offset>`
+`%DB<Data-Block-Number>:<Byte-Offset>.<Bit-Offset>`
 
-`%DB<Data-Block-Number>:<Start-Byte-Address>`
+`%DB<Data-Block-Number>:<Byte-Offset>`
 
 Example: `%DB10:20.0` or `%DB10:22`
 
-The `Start-Byte-Address` can be found in TIA Portal in the `Offset` column in the data block view
+The `Data-Block-Number` is displayed in the Tree view on the left in TIA Portal, behind the name of your data block, enclosed in `[]` brackets or on the top of the data block view.
+
+The `Byte-Offset` (and `Bit-Offset`) can be found in TIA Portal in the `Offset` column in the data block view
 
 image::https://github.com/hivemq/hivemq-edge/assets/5277936/13030c6c-b52d-4112-a461-48961f655cfa[]
 
