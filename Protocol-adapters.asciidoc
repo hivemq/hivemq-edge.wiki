@@ -5,7 +5,7 @@ that contribute this functionality as 'Protocol Adapters'. To contribute new pro
 requisite format and build them into your runtime. When contributed, the runtime will manage the lifecycle of these components and allow you to create
 any number of connections to your devices.
 
-=== Configuration ===
+== Configuration
 
 Adapter instances can be added to the system using API, static configuration or the User interface. All 3 mechanisms result in the main config.xml file being updated
 with a new element sitting under the '<protocol-adapters>' element. Each adapter type has its own element name which matches the adapter type name in the ProtocolAdapterFactory.
@@ -13,7 +13,20 @@ For example the 'Simulation' protocol has a type of 'simulation' and a configura
 
 Each adapter instance much be identified by a unique '<id>' element within the adapter configuration. The uniqueness of the instance will be validated by the UI and API.
 
-=== Simulation Adapter
+
+HiveMQ Edge comes with the following adapters:
+
+* <<simulation-adapter, Simulation>>
+* <<opc-ua-adapter, OPC UA>>
+* <<modbus-tcp-adapter, Modbus TCP>>
+* <<s7-adapter, S7>>
+* ADS
+* HTTP(S)
+
+Custom adapters can be built to adapt other protocols.
+
+[#simulation-adapter]
+== Simulation Adapter
 
 The simulation adapter enables the system to be configured to publish messages with random values through the protocol adapter layer on given interval. This enabled users
 to observe the behaviour of adapters in the system.
@@ -35,7 +48,7 @@ The example configuration below will publish random data at quality-of-service 1
 </simulation>
 ----
 
-==== Simulation Adapter Properties
+=== Simulation Adapter Properties
 
 [options="header",cols="<1m,<1m,<1m,<3e,<1m"]
 |===
@@ -47,8 +60,8 @@ The example configuration below will publish random data at quality-of-service 1
 |subscription > qos |0|no|The quality of service that will be used for the publish operation|Integer 0-2
 |===
 
-
-=== ModBus (TCP) Adapter
+[#modbus-tcp-adapter]
+== ModBus (TCP) Adapter
 
 The ModBus adapter enabled connections to ModBus slaves via TCP. Presently the input registers can be read in the range 0-65534 (incl).
 The connection will sample the ModBus slave on a sampling time specified by the configuration. Each connection can be configured to only
@@ -78,7 +91,7 @@ Please see below for the example configuration.
 </modbus>
 ----
 
-==== ModBus (TCP) Adapter Properties
+=== ModBus (TCP) Adapter Properties
 
 [options="header",cols="<1m,<1m,<1m,<3e,<1m"]
 |===
@@ -98,7 +111,8 @@ Please see below for the example configuration.
 
 Each sample will be published as an array with each 16-bit index encoded as an 2 octet decimal value.
 
-=== OPC UA Adapter
+[#opc-ua-adapter]
+== OPC UA Adapter
 
 The OPC UA adapter enables connections to OPC UA servers. The connection creates subscriptions with the OPC UA Server, it is also capable to discover available nodes on the server.
 
@@ -200,7 +214,7 @@ Please see below for the example configuration.
 
 
 
-==== OPC UA Adapter Properties
+=== OPC UA Adapter Properties
 
 [options="header",cols="<1m,<1m,<1m,<3e,<1m"]
 |===
@@ -219,11 +233,11 @@ Please see below for the example configuration.
 |subscription > server-queue-size |1|no |OPC UA queue size for this subscription on the server| Integer >1
 |===
 
-===== OPC UA Authentication
+==== OPC UA Authentication
 
 HiveMQ Edge supports basic authentication and x509 authentication against OPC UA servers.
 
-====== OPC UA Authentication Basic
+===== OPC UA Authentication Basic
 
 .Basic auth example
 [source,xml]
@@ -242,7 +256,7 @@ HiveMQ Edge supports basic authentication and x509 authentication against OPC UA
 ...
 ----
 
-====== OPC UA Authentication X509
+===== OPC UA Authentication X509
 
 
 IMPORTANT: To use `x509` authentication, the TLS configuration must be set and a keystore must be configured.
@@ -262,7 +276,7 @@ IMPORTANT: To use `x509` authentication, the TLS configuration must be set and a
 ...
 ----
 
-===== OPC UA TLS configuration
+==== OPC UA TLS configuration
 
 HiveMQ Edge supports connections to OPC UA servers with TLS and mutual TLS.
 To utilize mTLS specify a keystore and enable `x509` authentication.
@@ -308,8 +322,191 @@ To utilize mTLS specify a keystore and enable `x509` authentication.
 |truststore |System truststore |no|Truststore to verify the server certificate against
 |===
 
+[#s7-adapter]
+== S7 Adapter
 
-=== Contributing Custom Adapters
+The S7 adapter enables connections to Siemens S7 PLCs. Tags and data blocks can be read by the adapter.
+
+NOTE: S7 `PUT/GET` needs to be enabled on the PLC, otherwise a connection with the S7 adapter is not possible. The setting can be found in TIA Portal in the `General` tab, under `Protection & Security` -> `Connection mechanisms` -> `Permit access with PUT/GET communication from remote partner`.
+
+Please see below for the example configuration.
+
+.Example minimal S7 adapter configuration
+[source,xml]
+----
+ <s7>
+    <id>my-s7-id</id>
+    <host>my-ip-addr-or-host</host>
+    <port>102</port>
+    <controllerType>S7_1500</controllerType>
+    <subscriptions>
+        <subscription>
+            <tagName>my-tag-name-1</tagName>
+            <tagAddress>%I204.0</tagAddress>
+            <destination>my/topic/1</destination>
+            <dataType>SINT</dataType>
+            <qos>1</qos>
+        </subscription>
+    </subscriptions>
+</s7>
+----
+
+.Example full S7 adapter configuration
+[source,xml]
+----
+ <s7>
+    <id>my-s7-id</id>
+    <host>my-ip-addr-or-host</host>
+    <port>102</port>
+    <controllerType>S7_1500</controllerType>
+    <maxPollingErrorsBeforeRemoval>10</maxPollingErrorsBeforeRemoval>
+    <pollingIntervalMillis>1000</pollingIntervalMillis>
+    <remoteRack>0</remoteRack>
+    <remoteSlot>0</remoteSlot>
+    <remoteRack2>1</remoteRack2>
+    <remoteSlot2>0</remoteSlot2>
+    <remoteTsap>0</remoteTsap>
+    <publishChangedDataOnly>true</publishChangedDataOnly>
+    <subscriptions>
+        <subscription>
+            <tagName>my-tag-name-1</tagName>
+            <tagAddress>%I204.0</tagAddress>
+            <destination>my/topic/1</destination>
+            <dataType>BOOL</dataType>
+            <qos>1</qos>
+            <messageHandlingOptions>MQTTMessagePerTag</messageHandlingOptions>
+            <includeTimestamp>true</includeTimestamp>
+            <includeTagNames>false</includeTagNames>
+        </subscription>
+        <subscription>
+            <tagName>my-tag-name-2</tagName>
+            <tagAddress>%I205.0</tagAddress>
+            <destination>my/topic/2</destination>
+            <dataType>BOOL</dataType>
+            <qos>0</qos>
+            <messageHandlingOptions>MQTTMessagePerTag</messageHandlingOptions>
+            <includeTimestamp>true</includeTimestamp>
+            <includeTagNames>true</includeTagNames>
+        </subscription>
+    </subscriptions>
+</s7>
+----
+
+=== S7 Adapter Properties
+
+[options="header",cols="<1m,<1m,<1m,<3e,<1m"]
+|===
+|Property Name |Default |Mandatory |Description |Format
+|id ||yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|host ||yes|The host or ipv4/ipv6 of the ModBus device|URI
+|port ||yes|The port to connect to|Integer 1-65535
+|controllerType||yes|The series of the S7 PLC|one of: `S7_300`, `S7_400`, `S7_1200`, `S7_1500`, `LOGO`
+|publishChangedDataOnly |true|no|Should the adapter only publish data when a field value change is detected|Boolean
+|publishingInterval |1000|no |Time in milliseconds between sampling|Integer
+|maxPollingErrorsBeforeRemoval |10|no|The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
+|remoteRack |0|no|Rack value for the remote main CPU|Integer
+|remoteSlot |0|no|Slot value for the remote main CPU|Integer
+|remoteRack |0|no|Rack value for the remote secondary CPU|Integer
+|remoteSlot |0|no|Slot value for the remote secondary CPU|Integer
+|remoteTsap |0|no|Remote TSAP value. The TSAP (Transport Services Access Point) mechanism is used as a further addressing level in the S7 PLC network. Usually only required for PLCs from the LOGO series.|Integer
+|subscription > qos |0|no|The quality of service that will be used for the publish operation|MQTT QoS
+|subscription > destination ||yes|The destination topic that will be published to by the adapter|MQTT Topic
+|subscription > tagName ||yes|The name of this tag|String [a-zA-Z0-9-_]
+|subscription > tagAddress ||yes|The address of this tag, see down below for the format|S7 Tag Address
+|subscription > dataType ||yes|The type of this tag, see down below for types|AddressRange
+|subscription > includeTimestamp |true|no|If a server timestamp is included in the resulting MQTT message|AddressRange
+|subscription > includeTagNames |false|no|If the tag name is included in the resulting MQTT message|AddressRange
+|===
+
+[#s7-adapter-tag-address]
+==== S7 Tag Address
+The tag address for a S7 variable can be found in TIA Portal
+
+===== PLC Tags
+
+The address for tags can be found in TIA Portal in the PLC Tags table in the column `Address`.
+For PLC Tags this value can be used as it is directly in HiveMQ Edge.
+
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/a27cd79f-e6f6-4632-b949-b7484213a102[]
+
+
+If you cannot get the addresses directly from TIA Portal, then the address can be constructed by adhering to the following format.
+
+for Bit-Addresses:
+----
+%<Memory-Area-Code><Byte-Offset>.<Bit-Offset>
+----
+for Byte-Addresses
+----
+%<Memory-Area-Code><Memory-Size-Code><Byte-Offset>
+----
+Example: `%I205.0` or ´ `%QB207`
+
+Where the `Memory-Area-Code` is one of `I`(Inputs), `Q`(Outputs), `D`(Direct peripheral access), `M`(Markers), `C`(Counter), `T`(Timer), `DB`(Data block), `LD`(Local data).
+
+And `Memory-Size-Code` describes the size of the variable value. The codes are `X`(1 bit or 8 bytes), `B`(1 byte), `W`(2 bytes), `D`(4 bytes). See the types table for more info which code maps to which type.
+
+
+===== Data blocks
+
+The data block addressing scheme is:
+
+`%DB<Data-Block-Number>:<Start-Byte-Address>.<Bit-Offset>`
+
+`%DB<Data-Block-Number>:<Start-Byte-Address>`
+
+Example: `%DB10:20.0` or `%DB10:22`
+
+The `Start-Byte-Address` can be found in TIA Portal in the `Offset` column in the data block view
+
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/13030c6c-b52d-4112-a461-48961f655cfa[]
+
+
+NOTE: Fixed offsets are only available for variables in data blocks if `Optimized block access` is turned off.
+
+The setting for optimizing block access can be found in the properties of the data block in TIA Portal.
+
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/e06d9b94-ae36-4b51-9a84-2bc7278fd4e2[]
+
+
+[#s7-types]
+==== S7 Types
+
+[options="header",cols="<1m,<3e,<1m, <2m,<3m"]
+|===
+|Type |Description |Memory size code | MQTT payload example | Value range
+|BOOL | 1 bit |X | `{"value": true}` | `true`/`false`
+|BYTE | 1 byte unsigned |B | `{"value": 255}` | `0`-`255`
+|SINT | 1 byte signed |B | `{"value": -75}` | `-128`-`127`
+|USINT | 1 byte unsigned |B | `{"value": 255}` | `0`-`255`
+|INT | 2 byte signed |W | `{"value": -3450}` | `-32768`-`32767`
+|UINT | 2 byte unsigned |W | `{"value": 3450}` | `0`-`65535`
+|DINT | 4 byte signed |D | `{"value": -3450}` | `-2147483648`-`2147483647`
+|UDINT | 4 byte unsigned |D | `{"value": 123232}` | `0`-`4294967295`
+|LINT | 8 byte signed |X | `{"value": -123232000}` | `-9223372036854775808`-`9223372036854775807`
+|ULINT | 8 byte unsigned |X | `{"value": 123232000}` | `0`-`18446744073709551615`
+|WORD | 2 byte unsigned |W | `{"value": 1024}` | `0`-`65535`
+|DWORD | 4 byte unsigned |D | `{"value": 123456789}` | `0`-`4294967295`
+|LWORD | 8 byte unsigned |X | `{"value": 1234567890000}` | `0`-`18446744073709551615`
+|REAL | 4 byte floating point signed |D | `{"value":123.456789}` or `{"value":3.4028235E38}`  | `1.4E-45`-`3.4028235E38`
+|LREAL | 8 byte floating point signed |X | `{"value":123.456789}` or `{"value":4.9E-324}` | `4.9E-324`-`1.7976931348623157E308`
+|CHAR | 1 byte character |B | `{"value":"a"}`  | ascii alphabet
+|WCHAR | 2 byte character |W | `{"value":"a"}`  | unicode alphabet
+|STRING | ascii string  |X | `{"value":"abcdefgh"}`  | ascii alphabet
+|WSTRING | unicode string |X | `{"value":"abcdefgh"}`  | unicode alphabet
+|TIME | 4 byte signed, millisecond duration | D| `{"value":-1234}` | `-2147483648`-`2147483647`
+|LTIME | 8 byte signed, nanosecond duration | D| `{"value":-1234}` | `-9223372036854775808`-`9223372036854775807`
+|DATE | Date | X| `{"value":"2020-03-12"}` | (ISO 8601) `"1990-01-01"`-`"2168-12-31"`
+|TIME_OF_DAY | Time of day milliseconds | X| `{"value":"01:23:45.678"}` | (ISO 8601) `"00:00:00.000"`-`"23:59:59.999"`
+|LTIME_OF_DAY | Time of day nanoseconds | X| `{"value":"01:23:45.678901234"}` | (ISO 8601) `"00:00:00.000"`-`"23:59:59.999999999"`
+|DATE_AND_TIME | DateTime milliseconds | X| `{"value":"2020-03-12"}` | (ISO 8601) `1970-01-01T00:00:00.000`-`2089-12-31T23:59:59.999`
+|LDATE_AND_TIME | DateTime nanoseconds | X| `{"value":"2020-03-12T23:59:59.123456789"}` | (ISO 8601) `1970-01-01T00:00:00.000`-`2089-12-31T23:59:59.999`
+|===
+
+
+
+[#custom-adapters]
+== Contributing Custom Adapters
 
 Each protocol is contributed to the runtime using the https://docs.oracle.com/javase%2F7%2Fdocs%2Fapi%2F%2F/java/util/ServiceLoader.html[ServiceLoader] framework. At the very
 least an adapter shall supply a protocol adapter factory implementation which is responsible for creating adapter instances (connections) as well managing configuration required
@@ -369,6 +566,7 @@ During start-up you will see the logging output below which will let you know if
 ----
 INFO  - Loaded 2 protocol adapters: ['ModBus TCP', 'OPC-UA Client']
 ----
+
 
 === Example Custom Adapter Jar Structure
 
