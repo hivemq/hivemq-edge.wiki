@@ -11,6 +11,20 @@ to allow API or UI interactions to update the config.xml.
 |allow-mutable-configuration |When enabled, changes to bridge, adapter and UNS configuration will be reflected in the config.xml file|Boolean
 |===
 
+=== Mutable Configuration (default) ===
+
+Designed to be used in standalone deployment modes, the configuration files are updated by changes to the API or user interface. These
+changes will be reflected across process restart.
+
+.Example mutable configuration
+[source,xml]
+----
+     <dynamic-configuration>
+        <allow-configuration-export>false</allow-configuration-export>
+        <allow-mutable-configuration>true</allow-mutable-configuration>
+    </dynamic-configuration>
+----
+
 === Immutable Configuration ===
 
 Designed to be used in container deployment and orchestration modes. Configuration files will NOT be written during interactions with the API and user interface.
@@ -23,21 +37,6 @@ state to be exported via API / User interface so configuration files maybe updat
      <dynamic-configuration>
         <allow-configuration-export>true</allow-configuration-export>
         <allow-mutable-configuration>false</allow-mutable-configuration>
-    </dynamic-configuration>
-----
-
-
-=== Mutable Configuration ===
-
-Designed to be used in standalone deployment modes, the configuration files are updated by changes to the API or user interface. These
-changes will be reflected across process restart.
-
-.Example mutable configuration
-[source,xml]
-----
-     <dynamic-configuration>
-        <allow-configuration-export>false</allow-configuration-export>
-        <allow-mutable-configuration>true</allow-mutable-configuration>
     </dynamic-configuration>
 ----
 
