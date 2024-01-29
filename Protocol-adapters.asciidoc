@@ -21,7 +21,8 @@ HiveMQ Edge comes with the following adapters:
 * <<opc-ua-adapter, OPC UA>>
 * <<modbus-tcp-adapter, Modbus TCP>>
 * <<s7-adapter, S7>>
-* ADS
+* <<ads-adapter, ADS / TwinCAT>>
+* <<eip-adapter, EtherNet/IP>>
 * HTTP(S)
 
 Custom adapters can be built to adapt other protocols.
@@ -541,30 +542,37 @@ Please see below for the example configuration.
 .Example full ADS adapter configuration
 [source,xml]
 ----
-<ads>
-    <id>asd</id>
-    <host>172.16.10.54</host>
-    <port>48898</port>
-    <targetAmsNetId>2.3.4.5.1.1</targetAmsNetId>
-    <targetAmsPort>850</targetAmsPort>
-    <sourceAmsNetId>5.4.3.2.1.1</sourceAmsNetId>
-    <sourceAmsPort>49999</sourceAmsPort>
-    <subscriptions>
-        <subscription>
-            <tagName>my-tag-name</tagName>
-            <tagAddress>MYPROGRAM.MyStringVar</tagAddress>
-            <destination>my/mqtt/topic</destination>
-            <dataType>STRING</dataType>
-            <qos>1</qos>
-            <includeTagNames>false</includeTagNames>
-            <includeTimestamp>true</includeTimestamp>
-            <messageHandlingOptions>MQTTMessagePerTag</messageHandlingOptions>
-        </subscription>
-    </subscriptions>
-    <publishChangedDataOnly>true</publishChangedDataOnly>
-    <pollingIntervalMillis>1000</pollingIntervalMillis>
-    <maxPollingErrorsBeforeRemoval>10</maxPollingErrorsBeforeRemoval>
-</ads>
+<hivemq>
+...
+  <protocol-adapters>
+    <ads>
+        <id>asd</id>
+        <host>172.16.10.54</host>
+        <port>48898</port>
+        <targetAmsNetId>2.3.4.5.1.1</targetAmsNetId>
+        <targetAmsPort>850</targetAmsPort>
+        <sourceAmsNetId>5.4.3.2.1.1</sourceAmsNetId>
+        <sourceAmsPort>49999</sourceAmsPort>
+        <subscriptions>
+            <subscription>
+                <tagName>my-tag-name</tagName>
+                <tagAddress>MYPROGRAM.MyStringVar</tagAddress>
+                <destination>my/mqtt/topic</destination>
+                <dataType>STRING</dataType>
+                <qos>1</qos>
+                <includeTagNames>false</includeTagNames>
+                <includeTimestamp>true</includeTimestamp>
+                <messageHandlingOptions>MQTTMessagePerTag</messageHandlingOptions>
+            </subscription>
+        </subscriptions>
+        <publishChangedDataOnly>true</publishChangedDataOnly>
+        <pollingIntervalMillis>1000</pollingIntervalMillis>
+        <maxPollingErrorsBeforeRemoval>10</maxPollingErrorsBeforeRemoval>
+    </ads>
+    ...
+  </protocol-adapters>
+...
+</hivemq>
 ----
 
 === ADS Adapter Properties
@@ -646,6 +654,122 @@ The variable addresses for the protocol adapter are then:
 |DATE_AND_TIME | DateTime milliseconds, UDINT | `{"value":"2020-03-12"}` | (ISO 8601) `1970-01-01T00:00:00.000`-`2089-12-31T23:59:59.999`
 |LDATE_AND_TIME | DateTime nanoseconds, ULINT | `{"value":"2020-03-12T23:59:59.123456789"}` | (ISO 8601) `1970-01-01T00:00:00.000`-`2554-7-21-23:34:33.709551615`
 |===
+
+[#eip-adapter]
+== EtherNet/IP Adapter
+
+The EtherNet/IP adapter enables connections to Rockwell / Allen-Bradley PLCs from the ControLogix and CompactLogix series.
+
+Please see below for the example configuration.
+
+.Example minimal EtherNet/IP adapter configuration
+[source,xml]
+----
+<ethernet-ip>
+    <id>my-eip-id</id>
+    <ethernet-ip>
+        <id>my-eip-adapter-id</id>
+        <host>my-ip-addr-or-host</host>
+        <subscriptions>
+            <subscription>
+                <tagName>my-tag-name</tagName>
+                <tagAddress>my_tag_name</tagAddress>
+                <destination>my/mqtt/topic</destination>
+                <dataType>STRING</dataType>
+                <qos>1</qos>
+            </subscription>
+        </subscriptions>
+    </ethernet-ip>
+</ethernet-ip>
+----
+
+.Example full EtherNet/IP adapter configuration
+[source,xml]
+----
+<hivemq>
+...
+  <protocol-adapters>
+    <ethernet-ip>
+        <id>my-eip-adapter-id</id>
+        <host>172.16.10.54</host>
+        <port>44818</port>
+        <backplane>1</backplane>
+        <slot>0</slot>
+        <subscriptions>
+            <subscription>
+                <tagName>my-tag-name</tagName>
+                <tagAddress>my_tag_name</tagAddress>
+                <destination>my/mqtt/topic</destination>
+                <dataType>STRING</dataType>
+                <qos>1</qos>
+                <includeTagNames>false</includeTagNames>
+                <includeTimestamp>true</includeTimestamp>
+                <messageHandlingOptions>MQTTMessagePerTag</messageHandlingOptions>
+            </subscription>
+        </subscriptions>
+        <publishChangedDataOnly>true</publishChangedDataOnly>
+        <pollingIntervalMillis>1000</pollingIntervalMillis>
+        <maxPollingErrorsBeforeRemoval>10</maxPollingErrorsBeforeRemoval>
+    </ethernet-ip>
+    ...
+  </protocol-adapters>
+...
+</hivemq>
+----
+
+=== EtherNet/IP Adapter Properties
+[options="header",cols="<1m,<1m,<1m,<3e,<1m"]
+|===
+|Property Name |Default |Mandatory |Description |Format
+|id ||yes|The unique identifier of this adapter instance|String [a-zA-Z0-9-_]
+|host ||yes|The host or ipv4/ipv6 of the ModBus device|URI
+|port |48898|yes|The port to connect to|Integer 1-65535
+|backplane | 1|yes|The id of the backplane|Integer 1-65535
+|slot | 0|yes|The id of the slot|Integer 1-65535
+|publishChangedDataOnly |true|no|Should the adapter only publish data when a field value change is detected|Boolean
+|publishingInterval |1000|no |Time in milliseconds between sampling|Integer
+|maxPollingErrorsBeforeRemoval |10|no|The number of times the adapter will attempt to sample whilst detecting an error condition. When exceeded the sampling job will cease to execute until the connection is re-established.|Integer
+|subscription > qos |0|no|The quality of service that will be used for the publish operation|MQTT QoS
+|subscription > destination ||yes|The destination topic that will be published to by the adapter|MQTT Topic
+|subscription > tagName ||yes|The name of this tag|String [a-zA-Z0-9-_]
+|subscription > tagAddress ||yes|The address of this tag, see down below for the format|EtherNet/IP Tag Address
+|subscription > dataType ||yes|The type of this tag, see down below for types|EtherNet/IP data type
+|subscription > includeTimestamp |true|no|If a server timestamp is included in the resulting MQTT message|`true`/`false`
+|subscription > includeTagNames |false|no|If the tag name is included in the resulting MQTT message|`true`/`false`
+|subscription > messageHandlingOptions |MQTTMessagePerTag|no|his setting defines the format of the resulting MQTT message, either a message per changed tag or a message per subscription that may include multiple data points per sample|`MQTTMessagePerTag` or `MQTTMessagePerSubscription`
+|===
+
+
+[#eip-adapter-tag-address]
+==== EtherNet/IP Tag Address
+
+The tag address for EtherNet/IP is the name of the Controller Tag `<tag-name>` that is shown in Logix/Studio 5000.
+
+image::https://github.com/hivemq/hivemq-edge/assets/5277936/040ff166-6984-4d38-881a-35e92ba969bd[]
+
+Example: `at_int_tag`
+
+[#eip-types]
+==== EtherNet/IP Types
+[options="header",cols="<1m,<3e,<2m,<3m"]
+|===
+|Type |Description | MQTT payload example | Value range
+|BOOL | 1 bit | `{"value": true}` | `true`/`false`
+|SINT | 1 byte signed  | `{"value": -75}` | `-128`-`127`
+|USINT | 1 byte unsigned  | `{"value": 255}` | `0`-`255`
+|INT | 2 byte signed  | `{"value": -3450}` | `-32768`-`32767`
+|UINT | 2 byte unsigned | `{"value": 3450}` | `0`-`65535`
+|DINT | 4 byte signed | `{"value": -3450}` | `-2147483648`-`2147483647`
+|UDINT | 4 byte unsigned | `{"value": 123232}` | `0`-`4294967295`
+|LINT | 8 byte signed | `{"value": -123232000}` | `-9223372036854775808`-`9223372036854775807`
+|ULINT | 8 byte unsigned | `{"value": 123232000}` | `0`-`18446744073709551615`
+|REAL | 4 byte floating point signed | `{"value":123.456789}` or `{"value":3.4028235E38}`  | `1.4E-45`-`3.4028235E38`
+|LREAL | 8 byte floating point signed | `{"value":123.456789}` or `{"value":4.9E-324}` | `4.9E-324`-`1.7976931348623157E308`
+|STRING | ascii string | `{"value":"abcdefgh"}`  | ascii alphabet
+|TIME | 4 byte unsigned, millisecond duration, UDINT | `{"value":1234}` | `0`-`4294967295`
+|LTIME | 8 byte unsigned, nanosecond duration, ULINT | `{"value":12345}` | `0`-`18446744073709551615`
+|===
+
 
 [#custom-adapters]
 == Contributing Custom Adapters
