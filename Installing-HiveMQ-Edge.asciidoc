@@ -1,5 +1,6 @@
 :sales-mail: mailto:sales@hivemq.com
 :config: https://github.com/hivemq/hivemq-edge/wiki/Configuration
+:hivemq-windows-service: https://hivemq.com/additional-software/hivemq-windows-service.zip
 
 = General installation information
 
@@ -211,7 +212,7 @@ If you're running HiveMQ Edge as daemon:
 
 The steps to install HiveMQ Edge as a Windows Service are:
 
-. Download the +hivemq-windows-service.zip+ file from {hivemq-windows-service}[here^]
+. Download the +hivemq-windows-service.zip+ file from {hivemq-windows-service}[here]
 
 . Unzip the +hivemq-windows-service.zip+ file.
 
